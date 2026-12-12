@@ -802,3 +802,30 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 body[data-theme="cream"] .secondary-button { border-color: var(--accent-gold); color: var(--accent-gold); }
 body[data-theme="cream"] .hero-badge { border-color: rgba(150, 112, 28, 0.45); background: rgba(150, 112, 28, 0.08); }
 body[data-theme="cream"] .header-button { border-color: rgba(150, 112, 28, 0.4); }
+
+/* ===== Header: same look as the Dastaan library header (logo, links and buttons) ===== */
+.site-header.dastaan-nav { padding: 20px 40px; gap: 2rem; background: var(--bg-header); }
+.dn-brand { display: flex; align-items: center; gap: 1.6rem; min-width: 0; }
+.dn-logo { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 30px; letter-spacing: -1.5px; color: var(--accent-gold); text-decoration: none; white-space: nowrap; line-height: 1.2; }
+.dn-links, .dn-actions { display: flex; align-items: center; gap: 48px; }
+.dn-link {
+    background: transparent; border: 0; padding: 0; cursor: pointer; text-decoration: none;
+    font-family: 'Literata', serif; font-size: 10px; font-weight: 400; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--text-primary); opacity: 0.6; white-space: nowrap; transition: color 0.3s ease, opacity 0.3s ease;
+}
+.dn-link:hover, .dn-link:focus-visible { color: var(--accent-gold); opacity: 1; outline: none; }
+.footer-contact { color: var(--accent-gold); text-decoration: none; font-family: 'Literata', serif; font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; }
+@media (max-width: 1100px) { .dn-links, .dn-actions { gap: 28px; } }
+@media (max-width: 900px) {
+    .site-header.dastaan-nav { flex-direction: row; flex-wrap: wrap; justify-content: space-between; padding: 14px 18px; gap: 10px 16px; text-align: left; }
+    .dn-brand { gap: 1rem; }
+    .dn-logo { font-size: 24px; }
+    .dn-links { order: 3; width: 100%; justify-content: center; gap: 22px; }
+    .dn-actions { gap: 18px; }
+}
+@media (max-width: 600px) {
+    .dn-brand { width: 100%; justify-content: space-between; }
+    .dn-logo { font-size: 22px; }
+    .dn-links { display: none; }
+    .dn-actions { width: 100%; justify-content: center; gap: 36px; }
+}
