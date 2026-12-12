@@ -798,3 +798,7 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 }
 .dastaan-settings-link:hover, .dastaan-settings-link:focus-visible { color: var(--accent-gold); opacity: 1; outline: none; }
 
+/* Cream: outline buttons and the small badge need a visible gold edge */
+body[data-theme="cream"] .secondary-button { border-color: var(--accent-gold); color: var(--accent-gold); }
+body[data-theme="cream"] .hero-badge { border-color: rgba(150, 112, 28, 0.45); background: rgba(150, 112, 28, 0.08); }
+body[data-theme="cream"] .header-button { border-color: rgba(150, 112, 28, 0.4); }

@@ -549,3 +549,8 @@ function escapeHTML(str) {
         }[tag] || tag)
     );
 }
+
+// Coming from the library's "Explore 12 Chapters": open the chapter list straight away
+window.addEventListener("load", () => {
+    if (window.location.hash === "#chapters" && typeof window.openChapters === "function") window.openChapters();
+});

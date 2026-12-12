@@ -18,6 +18,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="home.css">
+    <style>
+        /* Same smooth fade as the Dastaan library pages (same site, so the browser crossfades between them) */
+        @view-transition { navigation: auto; }
+        ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; animation-timing-function: ease; }
+        ::view-transition-group(novel-cover) { animation-duration: 0.6s; animation-timing-function: ease; }
+        html { background: #0c0907; }
+        html[data-theme="cream"] { background: #f8f4ee; }
+    </style>
     <script>
         (function() {
             var t = localStorage.getItem("selectedTheme") || localStorage.getItem("parda_theme") || "dark";
@@ -110,7 +118,7 @@
 
             <!-- 3D Visual Book Cover Showcase -->
             <div class="hero-visual-card">
-                <img src="cover.jpg" alt="Parda Aur Mijaaz Novel Cover" style="width: 100%; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px var(--accent-glow); transform: perspective(1000px) rotateY(-6deg); transition: transform 0.5s ease;">
+                <img src="cover.jpg" alt="Parda Aur Mijaaz Novel Cover" style="view-transition-name: novel-cover; width: 100%; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px var(--accent-glow); transform: perspective(1000px) rotateY(-6deg); transition: transform 0.5s ease;">
             </div>
         </div>
     </section>

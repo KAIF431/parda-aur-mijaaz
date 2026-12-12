@@ -643,3 +643,4 @@ html, body { overflow-x: hidden; overflow-x: clip; }
 .gateway-card:hover .gateway-btn { background: var(--dastaan-gold); color: #0c0907; }
 html[data-theme="cream"] .gateway-card { background: rgba(0, 0, 0, 0.03); border-color: rgba(150, 112, 28, 0.25); }
 html[data-theme="cream"] .gateway-card:hover .gateway-btn { color: #fff; }
+html[data-theme="cream"] .gateway-card { background: rgba(150, 112, 28, 0.05); border-color: rgba(150, 112, 28, 0.4); }
