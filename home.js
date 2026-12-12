@@ -113,31 +113,6 @@ window.openContact = function(e) {
     }
 };
 
-// Theme, Font & Text Scaling Event Listeners
-document.addEventListener("click", (e) => {
-    const themeBtn = e.target.closest("[data-theme]");
-    if (themeBtn) {
-        e.preventDefault();
-        let theme = themeBtn.getAttribute("data-theme");
-        if (theme === 'default') theme = 'dark';
-        window.applyTheme(theme);
-    }
-
-    const fontBtn = e.target.closest("[data-font]");
-    if (fontBtn) {
-        e.preventDefault();
-        const font = fontBtn.getAttribute("data-font");
-        window.applyFont(font);
-    }
-
-    const sizeBtn = e.target.closest("[data-size]");
-    if (sizeBtn) {
-        e.preventDefault();
-        const size = sizeBtn.getAttribute("data-size");
-        window.applySize(size);
-    }
-});
-
 // ==========================================
 // SECRET PASSWORD LOCK SYSTEM
 // ==========================================
