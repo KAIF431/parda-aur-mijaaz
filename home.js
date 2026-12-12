@@ -505,7 +505,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const formData = new FormData();
             formData.append("access_key", "78b08615-65ca-4c89-a320-b21b236bba26");
-            formData.append("subject", "New Comment on Parda Aur Mijaz");
+            formData.append("subject", "New Comment on Parda Aur Mijaaz");
             formData.append("name", name);
             formData.append("email", email || "Not Provided");
             formData.append("message", message);
@@ -570,7 +570,7 @@ function escapeHTML(str) {
             '<': '&lt;',
             '>': '&gt;',
             "'": '&#39;',
-            '"': '&quot;'8
+            '"': '&quot;'
         }[tag] || tag)
     );
 }

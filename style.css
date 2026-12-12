@@ -582,3 +582,64 @@ body.leaving .hero-wrapper {
     box-shadow: 0 0 25px var(--accent-glow);
     transform: translateY(-3px);
 }
+
+/* ===== Landing refresh: cover inside the hero box, readable labels, centred chapter grid ===== */
+html, body { overflow-x: hidden; overflow-x: clip; }
+.hero-wrapper.has-cover {
+    max-width: 1120px;
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+    padding: 3.5rem 3rem;
+}
+.hero-cover { flex: 0 0 320px; }
+.hero-cover img {
+    display: block; width: 100%; height: auto; border-radius: 6px;
+    border: 1px solid var(--border-gold);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 40px var(--accent-glow);
+}
+.hero-text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.top-tagline { font-size: 0.9rem; letter-spacing: 3px; }
+.brand-tag { font-size: 0.88rem; letter-spacing: 2px; }
+.gateway-heading span { font-size: 0.9rem; letter-spacing: 3px; }
+.gateway-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 340px));
+    justify-content: center;
+}
+.gateway-meta { font-size: 0.9rem; }
+.gateway-card p { font-size: 0.95rem !important; line-height: 1.6 !important; }
+.gateway-btn { font-size: 0.85rem; }
+@media (max-width: 860px) {
+    .hero-wrapper.has-cover { flex-direction: column; gap: 2rem; padding: 2.5rem 1.4rem; }
+    .hero-cover { flex: none; width: min(240px, 70vw); }
+}
+
+/* Dastaan library look for the refreshed parts (same gold, serif and button style as the library) */
+:root { --dastaan-gold: var(--accent-gold); }
+:root:not([data-theme]), html[data-theme="dark"], html[data-theme="oled"] { --dastaan-gold: #c5a059; }
+.top-tagline, .brand-tag, .gateway-heading span { color: var(--dastaan-gold); }
+.hero-cover img { border-color: var(--dastaan-gold); border-radius: 12px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 30px rgba(197, 160, 89, 0.18); }
+.gateway-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(197, 160, 89, 0.15);
+    border-radius: 12px;
+    padding: 2.2rem 1.8rem;
+    text-align: center;
+}
+.gateway-card::before { display: none; }
+.gateway-card:hover {
+    transform: none;
+    border-color: var(--dastaan-gold);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 30px rgba(197, 160, 89, 0.18);
+}
+.gateway-num { font-family: 'Montserrat', 'Inter', sans-serif; font-size: 0.75rem; letter-spacing: 4px; color: var(--dastaan-gold); opacity: 0.7; margin-bottom: 0.6rem; }
+.gateway-title { font-family: 'Bodoni Moda', 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: 1.9rem; color: var(--dastaan-gold); }
+.gateway-meta { text-transform: uppercase; letter-spacing: 3px; font-size: 0.72rem; opacity: 0.8; }
+.gateway-btn {
+    justify-content: center; width: 100%; margin-top: 1.4rem; padding: 12px 20px;
+    border: 1px solid var(--dastaan-gold); color: var(--dastaan-gold);
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; transition: background 0.4s ease, color 0.4s ease;
+}
+.gateway-card:hover .gateway-btn { background: var(--dastaan-gold); color: #0c0907; }
+html[data-theme="cream"] .gateway-card { background: rgba(0, 0, 0, 0.03); border-color: rgba(150, 112, 28, 0.25); }
+html[data-theme="cream"] .gateway-card:hover .gateway-btn { color: #fff; }
