@@ -15,8 +15,12 @@
     function applySettings() {
         const theme = getTheme();
         document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-font', 'literata');
+        document.documentElement.removeAttribute('data-size');
         if (document.body) {
             document.body.setAttribute('data-theme', theme);
+            document.body.setAttribute('data-font', 'literata');
+            document.body.removeAttribute('data-size');
         }
         document.querySelectorAll('[data-set-theme]').forEach(btn => {
             const on = btn.getAttribute('data-set-theme') === theme;

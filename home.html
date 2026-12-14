@@ -10,15 +10,14 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Parda Aur Mijaaz — Literary Experience">
     <meta property="og:description" content="A rich Urdu digital novel unraveling the deep mysteries of human temperament, quiet grace, and unspoken emotions. Written by Mohammad.">
-    <meta property="og:image" content="https://parda-aur-mijaaz.netlify.app/cover.jpg">
+    <meta property="og:image" content="https://kaif431.github.io/parda-aur-mijaaz/cover.jpg">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
-
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="home.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600&family=Montserrat:wght@300;500;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css?v=3">
     <style>
         /* Same smooth fade as the Dastaan library pages (same site, so the browser crossfades between them) */
         @view-transition { navigation: auto; }
@@ -30,11 +29,8 @@
     <script>
         (function() {
             var t = localStorage.getItem("selectedTheme") || localStorage.getItem("parda_theme") || "dark";
-            var f = localStorage.getItem("selectedFont") || localStorage.getItem("parda_font") || "literata";
-            var s = localStorage.getItem("selectedSize") || localStorage.getItem("parda_size") || "medium";
-            document.documentElement.setAttribute("data-theme", t);
-            document.documentElement.setAttribute("data-font", f);
-            document.documentElement.setAttribute("data-size", s);
+            document.documentElement.setAttribute("data-theme", t === "cream" ? "cream" : "dark");
+            document.documentElement.setAttribute("data-font", "literata");
         })();
     </script>
 </head>
@@ -61,11 +57,15 @@
     </div>
 </header>
 
-<main class="full-width-container">
-    <!-- HERO SECTION WITH VISUAL NOVEL COVER & DYNAMIC RESUME BUTTON -->
+<main class="dastaan-page-shell">
+    <!-- HERO SECTION -->
     <section class="home-hero" id="home">
-        <div class="hero-bg-glow"></div>
         <div class="hero-grid-container">
+            <!-- Visual Book Cover Showcase (left side, matching Dastaan Masterpiece Showcase) -->
+            <div class="hero-visual-card">
+                <img src="cover.jpg" alt="Parda Aur Mijaaz Novel Cover" style="view-transition-name: novel-cover;">
+            </div>
+
             <div class="hero-content">
                 <div class="hero-badge">
                     <span class="pulse-dot"></span> AN URDU NOVEL BY MOHAMMAD · 2026
@@ -87,7 +87,7 @@
                     <a href="chapter1.html" class="primary-button" id="mainReadBtn">
                         Begin Reading <span class="arrow">→</span>
                     </a>
-                    <button class="secondary-button" id="exploreIndexBtn" onclick="openChapters(event)">
+                    <button type="button" class="secondary-button" id="exploreIndexBtn" onclick="openChapters(event)">
                         Explore Index (12 Chapters)
                     </button>
                 </div>
@@ -113,19 +113,17 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Visual Book Cover Showcase -->
-            <div class="hero-visual-card">
-                <img src="cover.jpg" alt="Parda Aur Mijaaz Novel Cover" style="view-transition-name: novel-cover;">
-            </div>
         </div>
     </section>
 
-    <!-- SYNOPSIS & PROGRESS TRACKER -->
-    <section class="content-section" id="about">
-        <div class="section-heading">
-            <span>The Core Story</span>
-            <h2>Beneath The Veil Of Silence</h2>
+    <!-- THE CORE STORY (Open Full-Screen Dastaan Section) -->
+    <section class="content-section open-section" id="about">
+        <div class="section-heading dastaan-heading">
+            <div>
+                <h2>The Core Story</h2>
+                <p class="section-sub">Beneath the Veil of Silence</p>
+            </div>
+            <span class="section-kicker">01 · Synopsis</span>
         </div>
 
         <div class="synopsis-grid">
@@ -166,25 +164,66 @@
         </div>
     </section>
 
-    <!-- ABOUT THE AUTHOR SECTION -->
-    <section class="content-section" id="author">
-        <div class="section-heading">
-            <span>The Mind Behind The Novel</span>
-            <h2>About The Author</h2>
+    <!-- CHARACTERS & SOULS (Adjusted Dastaan Cards) -->
+    <section class="content-section open-section" id="characters">
+        <div class="section-heading dastaan-heading">
+            <div>
+                <h2>Characters &amp; Souls</h2>
+                <p class="section-sub">Protagonists &amp; unspoken dynamics</p>
+            </div>
+            <span class="section-kicker">02 · Profiles</span>
+        </div>
+
+        <div class="character-grid">
+            <article class="character-card dastaan-card">
+                <div class="character-card-header">
+                    <div class="character-monogram">F</div>
+                    <span class="character-role">Protagonist · 01</span>
+                </div>
+                <h3>Fahad</h3>
+                <p>Fahad is a simple, mature and family-oriented young man. He is calm and responsible, but becomes playful and carefree around his close friends, especially Qasim. He is connected to his faith and values prayer, respect, modesty and family. He is not someone who easily gets attracted by looks; he believes in controlling his emotions and keeping things within halal boundaries. Deep down, he is sensitive and thoughtful, but he takes time to understand his own feelings.</p>
+            </article>
+
+            <article class="character-card dastaan-card">
+                <div class="character-card-header">
+                    <div class="character-monogram">A</div>
+                    <span class="character-role">Protagonist · 02</span>
+                </div>
+                <h3>Aamina</h3>
+                <p>Aamina is a modest, reserved and dignified girl. She observes hijab and niqab and keeps a respectful distance from unnecessary attention. Her personality reflects haya, adab and devotion to her faith. She is quiet but carries a strong sense of self-respect. Fahad has never seen her face, yet her modesty and the way she carries herself slowly leave an impression on his heart. Her character is defined more by her values than her appearance.</p>
+            </article>
+        </div>
+
+        <!-- Character Relationship Map -->
+        <div class="rel-map-wrapper">
+            <h3>Character Relationship Web</h3>
+            <div class="rel-map">
+                <div class="rel-node">Fahad</div>
+                <div class="rel-line">
+                    <span>Unspoken Understanding &amp; Distance</span>
+                </div>
+                <div class="rel-node">Aamina</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT THE AUTHOR (Adjusted Dastaan Card) -->
+    <section class="content-section open-section" id="author">
+        <div class="section-heading dastaan-heading">
+            <div>
+                <h2>About The Author</h2>
+                <p class="section-sub">The mind behind the novel</p>
+            </div>
+            <span class="section-kicker">03 · Writer</span>
         </div>
 
         <div class="author-card-wrapper">
-            <div class="author-card">
-                <div class="author-badge">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <path d="M12 20h9"></path>
-                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-                    </svg>
-                </div>
+            <div class="author-card dastaan-card">
+                <div class="author-badge" aria-hidden="true">M</div>
 
                 <div class="author-info">
                     <h3>Mohammad</h3>
-                    <span class="author-tagline">Writer & Storyteller</span>
+                    <span class="author-tagline">Writer &amp; Storyteller</span>
 
                     <div class="author-bio">
                         <p>
@@ -202,236 +241,129 @@
         </div>
     </section>
 
-    <!-- CHARACTERS & INTERACTIVE MAP -->
-    <section class="content-section" id="characters">
-        <div class="section-heading">
-            <span>Protagonists & Dynamics</span>
-            <h2>Characters & Souls</h2>
-        </div>
-
-        <div class="character-grid">
-            <article class="character-card">
-                <div class="character-card-header">
-                    <div class="character-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                    </div>
-                    <span class="character-number">01</span>
-                </div>
-                <h3>Fahad</h3>
-                <p>Fahad is a simple, mature and family-oriented young man. He is calm and responsible, but becomes playful and carefree around his close friends, especially Qasim. He is connected to his faith and values prayer, respect, modesty and family. He is not someone who easily gets attracted by looks; he believes in controlling his emotions and keeping things within halal boundaries. Deep down, he is sensitive and thoughtful, but he takes time to understand his own feelings.</p>
-            </article>
-
-            <article class="character-card">
-                <div class="character-card-header">
-                    <div class="character-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 1-3-3.87"></path><path d="M4 21v-2a4 4 0 0 1 3-3.87"></path><circle cx="12" cy="7" r="4"></circle><path d="M12 11v10"></path></svg>
-                    </div>
-                    <span class="character-number">02</span>
-                </div>
-                <h3>Aamina</h3>
-                <p>Aamina is a modest, reserved and dignified girl. She observes hijab and niqab and keeps a respectful distance from unnecessary attention. Her personality reflects haya, adab and devotion to her faith. She is quiet but carries a strong sense of self-respect. Fahad has never seen her face, yet her modesty and the way she carries herself slowly leave an impression on his heart. Her character is defined more by her values than her appearance.</p>
-            </article>
-        </div>
-
-        <!-- Character Relationship Map -->
-        <div class="rel-map-wrapper">
-            <h3>Character Relationship Web</h3>
-            <div class="rel-map">
-                <div class="rel-node">Fahad</div>
-                <div class="rel-line">
-                    <span>Unspoken Understanding & Distance</span>
-                </div>
-                <div class="rel-node">Aamina</div>
+    <!-- MORE ON DASTAAN (No upcoming teaser) -->
+    <section class="content-section open-section more-dastaan-section">
+        <div class="more-dastaan-box">
+            <div>
+                <span class="section-kicker">Dastaan · Sukoon-e-Dil</span>
+                <h2>More on Dastaan</h2>
+                <p>Return to the main library to explore curated Urdu novels crafted for quiet reflection and timeless storytelling.</p>
             </div>
+            <a href="https://kaif431.github.io/dastaan-library/allnovel.html" class="secondary-button">← Back to Dastaan Library</a>
         </div>
     </section>
-
-    <!-- MOODBOARD & VISUAL GALLERY -->
-    <section class="content-section" id="gallery">
-        <div class="section-heading">
-            <span>Visual World</span>
-            <h2>Aesthetic Moodboard</h2>
-        </div>
-
-        <div class="moodboard-grid">
-            <div class="mood-card m-1">
-                <div class="mood-card-content">
-                    <span class="mood-title">Silent Courtyards</span>
-                    <span class="mood-sub">Echoes of Solitude</span>
-                </div>
-            </div>
-            <div class="mood-card m-2">
-                <div class="mood-card-content">
-                    <span class="mood-title">Ink & Parchment</span>
-                    <span class="mood-sub">Unspoken Words</span>
-                </div>
-            </div>
-            <div class="mood-card m-3">
-                <div class="mood-card-content">
-                    <span class="mood-title">The Veiled Horizon</span>
-                    <span class="mood-sub">Dignity & Grace</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- QUOTES WITH ONE-CLICK SHARE -->
-    <section class="content-section" id="quotes">
-        <div class="section-heading">
-            <span>Poetic Expressions</span>
-            <h2>Quotes & Shareable Shayari</h2>
-        </div>
-
-        <div class="quotes-grid">
-            <blockquote class="quote-card">
-                <p>پردہ اس کا لباس نہیں، پردہ اس کا مزاج ہے</p>
-                <button class="share-btn" onclick="shareQuote('پردہ اس کا لباس نہیں، پردہ اس کا مزاج ہے')">Share on WhatsApp 💬</button>
-            </blockquote>
-            <blockquote class="quote-card">
-                <p>کچھ خاموشیاں انکار نہیں، حیا کا جواب ہوتی ہیں۔</p>
-                <button class="share-btn" onclick="shareQuote('کچھ خاموشیاں انکار نہیں، حیا کا جواب ہوتی ہیں۔')">Share on WhatsApp 💬</button>
-            </blockquote>
-        </div>
-    </section>
-
-    <!-- READER REVIEWS CAROUSEL -->
-    <section class="content-section">
-        <div class="section-heading">
-            <span>Reader Appreciations</span>
-            <h2>What Readers Say</h2>
-        </div>
-
-        <div class="reviews-carousel">
-            <div class="review-card active">
-                <div class="stars">★★★★★</div>
-                <p>"The depiction of modesty and depth in character writing is so refreshing!"</p>
-                <strong>— Sarah M.</strong>
-            </div>
-            <div class="review-card">
-                <div class="stars">★★★★★</div>
-                <p>"The dialogue flow and Urdu vocabulary choice is top tier literature."</p>
-                <strong>— Rayan K.</strong>
-            </div>
-        </div>
-    </section>
-
-    <!-- COMMUNITY POLL & DISCUSSION -->
-    <section class="content-section" id="community">
-        <div class="section-heading">
-            <span>Interactive Space</span>
-            <h2>Community Poll & Discussion</h2>
-        </div>
-
-        <!-- Reader Poll -->
-        <div class="poll-wrapper">
-            <h3>Weekly Question: What defines character best?</h3>
-            <div class="poll-options">
-                <button class="poll-btn" onclick="vote(this, 'Silence & Patience (Sabr)')">Silence & Patience (Sabr)</button>
-                <button class="poll-btn" onclick="vote(this, 'Words & Expression')">Words & Expression</button>
-                <button class="poll-btn" onclick="vote(this, 'Boundaries & Dignity (Haya)')">Boundaries & Dignity (Haya)</button>
-            </div>
-            <small id="pollResult" class="poll-result-text"></small>
-        </div>
-
-        <!-- Comment Box -->
-        <div class="comment-box-wrapper" style="margin-top: 3rem;">
-            <form id="commentForm" class="comment-form">
-                <div class="form-row">
-                    <input type="text" id="reviewerName" name="name" placeholder="Your Name" required>
-                    <input type="email" id="reviewerEmail" name="email" placeholder="Your Email (Optional)">
-                </div>
-                <textarea id="reviewerMessage" name="message" rows="4" placeholder="Share your thoughts or feedback about the novel..." required></textarea>
-                <button type="submit" class="primary-button submit-btn">Post Comment</button>
-            </form>
-
-            <div class="comments-list" id="commentsList">
-                <div class="comment-item">
-                    <div class="comment-header">
-                        <strong>Zainab R.</strong>
-                    </div>
-                    <p>The depiction of Aamina's character is so dignified! Truly loving the flow of this novel.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="footer-title">Parda Aur Mijaaz</div>
-        <p>Written by Mohammad · 2026 · All Rights Reserved</p>
-        <p><a href="#" class="footer-contact" onclick="openContact(event)">Contact Us</a></p>
-    </footer>
 </main>
 
-<!-- CHAPTER DRAWER -->
-<aside class="chapter-drawer" id="chapterDrawer">
+<!-- FULL-WIDTH SIGNATURE QUOTE BAND (Near Contact Us & Footer, Dastaan Style) -->
+<section class="quote-band">
+    <div class="quote-band-bg" aria-hidden="true"></div>
+    <div class="quote-band-inner">
+        <p class="quote-band-text">"Parda uska libaas nahi... mijaaz hai."</p>
+        <p class="quote-band-author">Parda Aur Mijaaz · Mohammad</p>
+    </div>
+</section>
+
+<!-- FULL-WIDTH DASTAAN-STYLE FOOTER -->
+<footer class="dastaan-footer">
+    <div class="dastaan-footer-grid">
+        <div>
+            <h4 class="footer-title">Parda Aur Mijaaz</h4>
+            <p class="footer-desc">A spiritual and social Urdu novel by Mohammad, exploring inner modesty, quiet strength, and the values that define a soul.</p>
+        </div>
+        <div>
+            <h4 class="footer-col-title">Quick Navigation</h4>
+            <ul class="footer-nav">
+                <li><a href="https://kaif431.github.io/dastaan-library/allnovel.html">Dastaan Library</a></li>
+                <li><a href="#about">Story</a></li>
+                <li><a href="#characters">Characters</a></li>
+                <li><a href="#author">Author</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-col-title">Connect</h4>
+            <div class="footer-connect">
+                <a href="#" class="footer-contact" onclick="openContact(event)">Contact Us</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Parda Aur Mijaaz · Dastaan Sukoon-e-Dil.</div>
+</footer>
+
+<!-- ANIMATED FLOATING CHAPTERS SIDEBAR -->
+<aside class="chapter-drawer" id="chapterDrawer" aria-label="Chapters Index">
     <div class="drawer-header">
-        <h3>Chapters Index</h3>
-        <button id="closeChapters" onclick="closeAllDrawers()">&times;</button>
+        <div>
+            <span class="drawer-kicker">Parda Aur Mijaaz</span>
+            <h3>Chapters Index</h3>
+        </div>
+        <button type="button" class="drawer-close" id="closeChapters" onclick="closeAllDrawers()" aria-label="Close chapters">✕</button>
     </div>
     <div class="drawer-content">
         <a href="chapter1.html" class="chapter-link">
-            <span>01</span>
-            <div><strong>Chapter 1</strong></div>
+            <span class="ch-num">01</span>
+            <span class="ch-label">Chapter 1</span>
         </a>
         <a href="chapter2.html" class="chapter-link">
-            <span>02</span>
-            <div><strong>Chapter 2</strong></div>
+            <span class="ch-num">02</span>
+            <span class="ch-label">Chapter 2</span>
         </a>
         <a href="chapter3.html" class="chapter-link">
-            <span>03</span>
-            <div><strong>Chapter 3</strong></div>
+            <span class="ch-num">03</span>
+            <span class="ch-label">Chapter 3</span>
         </a>
         <a href="chapter4.html" class="chapter-link">
-            <span>04</span>
-            <div><strong>Chapter 4</strong></div>
+            <span class="ch-num">04</span>
+            <span class="ch-label">Chapter 4</span>
         </a>
         <a href="chapter5.html" class="chapter-link">
-            <span>05</span>
-            <div><strong>Chapter 5</strong></div>
+            <span class="ch-num">05</span>
+            <span class="ch-label">Chapter 5</span>
         </a>
         <a href="chapter6.html" class="chapter-link">
-            <span>06</span>
-            <div><strong>Chapter 6</strong></div>
+            <span class="ch-num">06</span>
+            <span class="ch-label">Chapter 6</span>
         </a>
         <a href="chapter7.html" class="chapter-link">
-            <span>07</span>
-            <div><strong>Chapter 7</strong></div>
+            <span class="ch-num">07</span>
+            <span class="ch-label">Chapter 7</span>
         </a>
         <a href="chapter8.html" class="chapter-link">
-            <span>08</span>
-            <div><strong>Chapter 8</strong></div>
+            <span class="ch-num">08</span>
+            <span class="ch-label">Chapter 8</span>
         </a>
         <a href="chapter9.html" class="chapter-link">
-            <span>09</span>
-            <div><strong>Chapter 9</strong></div>
+            <span class="ch-num">09</span>
+            <span class="ch-label">Chapter 9</span>
         </a>
         <a href="chapter10.html" class="chapter-link">
-            <span>10</span>
-            <div><strong>Chapter 10</strong></div>
+            <span class="ch-num">10</span>
+            <span class="ch-label">Chapter 10</span>
         </a>
         <a href="chapter11.html" class="chapter-link">
-            <span>11</span>
-            <div><strong>Chapter 11</strong></div>
+            <span class="ch-num">11</span>
+            <span class="ch-label">Chapter 11</span>
         </a>
         <a href="chapter12.html" class="chapter-link">
-            <span>12</span>
-            <div><strong>Chapter 12</strong></div>
+            <span class="ch-num">12</span>
+            <span class="ch-label">Chapter 12</span>
         </a>
     </div>
 </aside>
 
 <!-- CONTACT MODAL -->
-<div class="contact-modal" id="contactModal">
+<div class="contact-modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
     <div class="modal-card">
         <div class="modal-header">
-            <h3>Get In Touch</h3>
-            <button id="closeContact" onclick="closeAllDrawers()">×</button>
+            <h3 id="contactTitle">Get In Touch</h3>
+            <button type="button" class="settings-close" id="closeContact" onclick="closeAllDrawers()" aria-label="Close contact form">✕</button>
         </div>
-        <form id="contactForm">
+        <form id="contactForm" class="contact-form">
             <input type="hidden" name="access_key" value="78b08615-65ca-4c89-a320-b21b236bba26">
+            <input type="hidden" name="subject" value="New Message from Parda Aur Mijaaz (Contact Us)">
             <input type="text" id="contactName" name="name" placeholder="Your Name" required>
             <input type="email" id="contactEmail" name="email" placeholder="Your Email" required>
             <textarea id="contactMessage" name="message" rows="4" placeholder="Your Message or Query..." required></textarea>
+            <p id="contactStatus" class="contact-status" role="status" aria-live="polite"></p>
             <button type="submit" class="primary-button" style="width: 100%;">Send Message</button>
         </form>
     </div>
@@ -439,9 +371,8 @@
 
 <div class="settings-overlay" id="settingsOverlay" onclick="closeAllDrawers()"></div>
 
-<script src="home.js?v=9.0"></script>
+<script src="home.js?v=10.0"></script>
 <script src="dastaan-theme.js?v=1"></script>
-<!-- YEH SCRIPT ADD KAREIN NAV BUTTONS KE LIYE -->
 <script>
     const dot = document.getElementById("cursorDot");
     const outline = document.getElementById("cursorOutline");
@@ -454,7 +385,7 @@
         });
     }
 
-    document.querySelectorAll('.dn-links a').forEach(function(link) {
+    document.querySelectorAll('.dn-links a, .footer-nav a[href^="#"]').forEach(function(link) {
         link.addEventListener('click', function(e) {
             var targetId = this.getAttribute('href');
             if (targetId && targetId.startsWith('#')) {

@@ -1,24 +1,20 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // ==========================================
-    // 0. RESTORE USER PREFERENCES (THEME, FONT, SIZE)
-    // ==========================================
-    const savedTheme = localStorage.getItem('selectedTheme');
-    const savedFont = localStorage.getItem('selectedFont');
-    const savedSize = localStorage.getItem('selectedSize');
+    // Dastaan gold cursor
+    const dot = document.getElementById("cursorDot");
+    const outline = document.getElementById("cursorOutline");
+    if (dot && outline) {
+        window.addEventListener("mousemove", (e) => {
+            document.body.classList.add("cursor-ready");
+            dot.style.left = e.clientX + "px";
+            dot.style.top = e.clientY + "px";
+            outline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 400, fill: "forwards" });
+        });
+    }
 
-    if (savedTheme) applyTheme(savedTheme);
-    if (savedFont) applyFont(savedFont);
-    if (savedSize) applySize(savedSize);
-
-    // Dynamic Home logo link resolver (Works both in  subfolder & at root)
-    const logoLink = document.querySelector("a.logo");
+    const logoLink = document.querySelector("a.logo, a.dn-logo");
     if (logoLink) {
-        if (window.location.pathname.indexOf("/") !== -1) {
-            logoLink.setAttribute("href", "home.html");
-        } else {
-            logoLink.setAttribute("href", "home.html");
-        }
+        logoLink.setAttribute("href", "home.html");
     }
 
     // ==========================================
@@ -136,38 +132,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.updateChapterStats();
 
-    // Live Scroll Progress Bar Listener
-    const progressBar = document.getElementById("progress-bar");
-    const sidebarPercent = document.getElementById("sidebar-scroll-percent");
-
-    window.addEventListener("scroll", () => {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const scrolled = scrollHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / scrollHeight) * 100))) : 0;
-
-        if (progressBar) {
-            progressBar.style.width = scrolled + "%";
-        }
-        if (sidebarPercent) {
-            sidebarPercent.innerText = scrolled + "%";
-        }
-    });
-
     // ==========================================
     // 4. DRAWERS AND OVERLAY TOGGLE SYSTEM
     // ==========================================
     const openChapters = document.getElementById('openChapters');
-    const openSettings = document.getElementById('openSettings');
     const closeChapters = document.getElementById('closeChapters');
-    const closeSettings = document.getElementById('closeSettings');
     const chapterDrawer = document.getElementById('chapterDrawer');
-    const settingsPanel = document.getElementById('settingsPanel');
     const overlay = document.getElementById('settingsOverlay');
 
     function closeAllPanels() {
         if (chapterDrawer) chapterDrawer.classList.remove('active');
-        if (settingsPanel) settingsPanel.classList.remove('active');
         if (overlay) overlay.classList.remove('active');
+        document.documentElement.classList.remove('settings-open');
     }
 
     if (openChapters) {
@@ -176,21 +152,17 @@ document.addEventListener('DOMContentLoaded', () => {
             closeAllPanels();
             if (chapterDrawer) chapterDrawer.classList.add('active');
             if (overlay) overlay.classList.add('active');
-        });
-    }
-
-    if (openSettings) {
-        openSettings.addEventListener('click', (e) => {
-            e.preventDefault();
-            closeAllPanels();
-            if (settingsPanel) settingsPanel.classList.add('active');
-            if (overlay) overlay.classList.add('active');
+            document.documentElement.classList.add('settings-open');
         });
     }
 
     if (closeChapters) closeChapters.addEventListener('click', closeAllPanels);
-    if (closeSettings) closeSettings.addEventListener('click', closeAllPanels);
     if (overlay) overlay.addEventListener('click', closeAllPanels);
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && chapterDrawer && chapterDrawer.classList.contains('active')) {
+            closeAllPanels();
+        }
+    });
 
     // ==========================================
     // 5. BACK TO TOP & SCROLL PROGRESS
@@ -201,22 +173,6 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    // Ensure fixed floating Back To Top button exists
-    let floatBtn = document.getElementById('floatingBackToTop');
-    if (!floatBtn) {
-        floatBtn = document.createElement('button');
-        floatBtn.id = 'floatingBackToTop';
-        floatBtn.className = 'floating-back-to-top';
-        floatBtn.innerHTML = '↑ Top';
-        floatBtn.title = 'Back to top';
-        document.body.appendChild(floatBtn);
-    }
-
-    floatBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        window.scrollToTop();
-    });
-
     document.querySelectorAll('.back-to-top-btn, #backToTopBtn').forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
@@ -224,22 +180,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    const progressBar = document.getElementById('progress-bar');
+    const percentDisplay = document.getElementById('sidebar-scroll-percent');
+
     window.addEventListener('scroll', () => {
         const scrollTop = window.scrollY || document.documentElement.scrollTop;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const scrollPercent = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
 
-        const progressBar = document.getElementById('progress-bar');
-        const percentDisplay = document.getElementById('sidebar-scroll-percent');
-
         if (progressBar) progressBar.style.width = `${scrollPercent}%`;
         if (percentDisplay) percentDisplay.innerText = `${scrollPercent}%`;
 
-        if (floatBtn) {
+        if (backToTopBtn) {
             if (scrollTop > 250) {
-                floatBtn.classList.add('visible');
+                backToTopBtn.classList.add('visible');
             } else {
-                floatBtn.classList.remove('visible');
+                backToTopBtn.classList.remove('visible');
             }
         }
     });
@@ -270,7 +227,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const href = link.getAttribute('href');
             if (href) {
                 const filename = href.split('/').pop();
-                if (localStorage.getItem("completed_" + filename)) {
+                const isLockedChapter = /chapter([2-9]|1[0-2])\.html$/i.test(href) && !isNovelUnlocked();
+                if (!isLockedChapter && localStorage.getItem("completed_" + filename)) {
                     if (!link.querySelector('.completion-badge')) {
                         const badge = document.createElement('span');
                         badge.className = 'completion-badge';

@@ -43,29 +43,18 @@ function loadSavedHomeHighlights() {
     } catch(e) {}
 }
 
-// Global Drawer & Settings Toggles
+// Global Drawer & Modal Toggles (clean CSS class toggles so animated glass sidebar runs smoothly)
 window.closeAllDrawers = function() {
     const panel = document.getElementById('settingsPanel');
     const drawer = document.getElementById('chapterDrawer');
     const overlay = document.getElementById('settingsOverlay');
     const modal = document.getElementById('contactModal');
 
-    if (panel) {
-        panel.classList.remove('active');
-        panel.style.cssText = "position: fixed; top: 0; right: -420px !important; width: 380px; max-width: 100vw; height: 100vh; background: var(--bg-drawer); z-index: 999999; padding: 3rem 2rem; overflow-y: auto; transition: right 0.4s ease;";
-    }
-    if (drawer) {
-        drawer.classList.remove('active');
-        drawer.style.cssText = "position: fixed; top: 0; left: -420px !important; width: 380px; max-width: 100vw; height: 100vh; background: var(--bg-drawer); z-index: 999999; padding: 3rem 2rem; overflow-y: auto; transition: left 0.4s ease;";
-    }
-    if (overlay) {
-        overlay.classList.remove('active');
-        overlay.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 999998; opacity: 0 !important; pointer-events: none !important;";
-    }
-    if (modal) {
-        modal.classList.remove('active');
-        modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100000; opacity: 0 !important; pointer-events: none !important;";
-    }
+    if (panel) panel.classList.remove('active');
+    if (drawer) drawer.classList.remove('active');
+    if (overlay) overlay.classList.remove('active');
+    if (modal) modal.classList.remove('active');
+    document.documentElement.classList.remove('settings-open');
 };
 
 window.openSettings = function(e) {
@@ -73,14 +62,8 @@ window.openSettings = function(e) {
     window.closeAllDrawers();
     const panel = document.getElementById('settingsPanel');
     const overlay = document.getElementById('settingsOverlay');
-    if (panel) {
-        panel.classList.add('active');
-        panel.style.cssText = "position: fixed; top: 0; right: 0px !important; width: 380px; max-width: 100vw; height: 100vh; background: var(--bg-drawer); z-index: 999999 !important; padding: 3rem 2rem; overflow-y: auto; display: block !important; box-shadow: -10px 0 35px rgba(0,0,0,0.85); transition: right 0.4s ease;";
-    }
-    if (overlay) {
-        overlay.classList.add('active');
-        overlay.style.cssText = "position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); z-index: 999998 !important; opacity: 1 !important; pointer-events: all !important;";
-    }
+    if (panel) panel.classList.add('active');
+    if (overlay) overlay.classList.add('active');
 };
 
 window.openChapters = function(e) {
@@ -88,14 +71,9 @@ window.openChapters = function(e) {
     window.closeAllDrawers();
     const drawer = document.getElementById('chapterDrawer');
     const overlay = document.getElementById('settingsOverlay');
-    if (drawer) {
-        drawer.classList.add('active');
-        drawer.style.cssText = "position: fixed; top: 0; left: 0px !important; width: 380px; max-width: 100vw; height: 100vh; background: var(--bg-drawer); z-index: 999999 !important; padding: 3rem 2rem; overflow-y: auto; display: block !important; box-shadow: 10px 0 35px rgba(0,0,0,0.85); transition: left 0.4s ease;";
-    }
-    if (overlay) {
-        overlay.classList.add('active');
-        overlay.style.cssText = "position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); z-index: 999998 !important; opacity: 1 !important; pointer-events: all !important;";
-    }
+    if (drawer) drawer.classList.add('active');
+    if (overlay) overlay.classList.add('active');
+    document.documentElement.classList.add('settings-open');
 };
 
 window.openContact = function(e) {
@@ -103,15 +81,20 @@ window.openContact = function(e) {
     window.closeAllDrawers();
     const modal = document.getElementById('contactModal');
     const overlay = document.getElementById('settingsOverlay');
-    if (modal) {
-        modal.classList.add('active');
-        modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100000; opacity: 1 !important; pointer-events: all !important; display: flex !important; align-items: center; justify-content: center;";
-    }
-    if (overlay) {
-        overlay.classList.add('active');
-        overlay.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 999998 !important; opacity: 1 !important; pointer-events: all !important;";
-    }
+    if (modal) modal.classList.add('active');
+    if (overlay) overlay.classList.add('active');
+    document.documentElement.classList.add('settings-open');
 };
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        const drawer = document.getElementById('chapterDrawer');
+        const modal = document.getElementById('contactModal');
+        if ((drawer && drawer.classList.contains('active')) || (modal && modal.classList.contains('active'))) {
+            window.closeAllDrawers();
+        }
+    }
+});
 
 // ==========================================
 // SECRET PASSWORD LOCK SYSTEM
@@ -444,111 +427,50 @@ document.addEventListener("click", function(e) {
 document.addEventListener("DOMContentLoaded", () => {
     loadSavedHomeHighlights();
     updateChapterLockBadges();
-    loadComments();
 
-    const commentForm = document.getElementById("commentForm");
-    if (commentForm) {
-        commentForm.addEventListener("submit", function (e) {
+    const contactForm = document.getElementById("contactForm");
+    if (contactForm) {
+        contactForm.addEventListener("submit", function (e) {
             e.preventDefault();
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const statusEl = document.getElementById("contactStatus");
+            const originalText = submitBtn ? submitBtn.textContent : "Send Message";
 
-            const nameInput = document.getElementById("reviewerName");
-            const emailInput = document.getElementById("reviewerEmail");
-            const messageInput = document.getElementById("reviewerMessage");
-            const submitBtn = commentForm.querySelector('button[type="submit"]');
-
-            const name = nameInput ? nameInput.value.trim() : "";
-            const email = emailInput ? emailInput.value.trim() : "";
-            const message = messageInput ? messageInput.value.trim() : "";
-
-            if (!name || !message) {
-                alert("Kripya apna Naam aur Message dono bharein!");
-                return;
+            if (submitBtn) {
+                submitBtn.textContent = "Sending...";
+                submitBtn.disabled = true;
             }
-
-            const originalBtnText = submitBtn.innerText;
-            submitBtn.innerText = "Posting...";
-            submitBtn.disabled = true;
-
-            const newComment = {
-                name: name,
-                message: message,
-                date: new Date().toLocaleDateString()
-            };
-
-            saveCommentToLocal(newComment);
-            renderComment(newComment);
-
-            const formData = new FormData();
-            formData.append("access_key", "78b08615-65ca-4c89-a320-b21b236bba26");
-            formData.append("subject", "New Comment on Parda Aur Mijaaz");
-            formData.append("name", name);
-            formData.append("email", email || "Not Provided");
-            formData.append("message", message);
+            if (statusEl) statusEl.textContent = "";
 
             fetch("https://api.web3forms.com/submit", {
                 method: "POST",
-                body: formData
+                body: new FormData(contactForm)
             })
             .then(response => response.json())
             .then(data => {
-                if (data.success) {
-                    alert("Aapka comment successfully post ho gaya hai!");
-                    commentForm.reset();
+                if (data && data.success) {
+                    if (statusEl) statusEl.textContent = "Message sent successfully! Thank you.";
+                    contactForm.reset();
+                    setTimeout(() => {
+                        if (statusEl) statusEl.textContent = "";
+                        window.closeAllDrawers();
+                    }, 1600);
                 } else {
-                    alert("Screen par comment add ho gaya hai!");
+                    if (statusEl) statusEl.textContent = "Could not send message. Please try again.";
                 }
             })
-            .catch(error => {
-                console.error("Error submitting comment:", error);
-                alert("Screen par comment add ho gaya hai!");
+            .catch(() => {
+                if (statusEl) statusEl.textContent = "Network error. Please check your connection and try again.";
             })
             .finally(() => {
-                submitBtn.innerText = originalBtnText;
-                submitBtn.disabled = false;
+                if (submitBtn) {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }
             });
         });
     }
 });
-
-function saveCommentToLocal(commentObj) {
-    let comments = JSON.parse(localStorage.getItem("parda_comments")) || [];
-    comments.push(commentObj);
-    localStorage.setItem("parda_comments", JSON.stringify(comments));
-}
-
-function renderComment(commentObj) {
-    const commentsList = document.getElementById("commentsList");
-    if (!commentsList) return;
-
-    const commentDiv = document.createElement("div");
-    commentDiv.className = "comment-item";
-    commentDiv.innerHTML = `
-        <div class="comment-header">
-            <strong>${escapeHTML(commentObj.name)}</strong>
-        </div>
-        <p>${escapeHTML(commentObj.message)}</p>
-    `;
-    commentsList.prepend(commentDiv);
-}
-
-function loadComments() {
-    let comments = JSON.parse(localStorage.getItem("parda_comments")) || [];
-    comments.forEach(comment => {
-        renderComment(comment);
-    });
-}
-
-function escapeHTML(str) {
-    return str.replace(/[&<>'"]/g, 
-        tag => ({
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            "'": '&#39;',
-            '"': '&quot;'
-        }[tag] || tag)
-    );
-}
 
 // Coming from the library's "Explore 12 Chapters": open the chapter list straight away
 window.addEventListener("load", () => {

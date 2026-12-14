@@ -14,92 +14,64 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="chapter.css">
-<script>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600&family=Montserrat:wght@300;500;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="chapter.css?v=2">
+    <script>
         (function() {
             var t = localStorage.getItem("selectedTheme") || localStorage.getItem("parda_theme") || "dark";
-            var f = localStorage.getItem("selectedFont") || localStorage.getItem("parda_font") || "literata";
-            var s = localStorage.getItem("selectedSize") || localStorage.getItem("parda_size") || "medium";
-            document.documentElement.setAttribute("data-theme", t);
-            document.documentElement.setAttribute("data-font", f);
-            document.documentElement.setAttribute("data-size", s);
+            document.documentElement.setAttribute("data-theme", t === "cream" ? "cream" : "dark");
+            document.documentElement.setAttribute("data-font", "literata");
         })();
     </script>
 </head>
 <body>
+
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-outline" id="cursorOutline"></div>
 
     <!-- TOP READING PROGRESS BAR -->
     <div class="progress-container">
         <div class="progress-bar" id="progress-bar"></div>
     </div>
 
-    <!-- SITE HEADER -->
-    <header class="site-header">
-        <a href="home.html" class="logo">Parda <span>Aur Mijaz</span></a>
-        <div class="header-actions">
-            <button class="header-button audio-toggle-btn" onclick="toggleAmbient('calm', this)" title="Soft Calming Music">Sound</button>
-            <button class="header-button" id="openChapters">Chapters</button>
-            <button class="header-button" id="openSettings">Settings</button>
+    <!-- SITE HEADER (matches Dastaan) -->
+    <header class="site-header dastaan-nav">
+        <a href="home.html" class="dn-logo">Parda Aur Mijaaz</a>
+        <div class="dn-right">
+            <a href="https://kaif431.github.io/dastaan-library/allnovel.html" class="dn-link dn-back">← Dastaan</a>
+            <div class="dn-actions">
+                <a href="home.html" class="dn-link">Overview</a>
+                <button type="button" class="dn-link audio-toggle-btn" onclick="toggleAmbient('calm', this)" title="Soft Calming Music">Sound</button>
+                <button type="button" class="dn-link" id="openChapters">Chapters</button>
+                <button type="button" class="dn-link" id="pardaHeaderSettingsBtn" aria-label="Theme settings" onclick="window.openSettingsModal(event)">⚙️ Settings</button>
+            </div>
         </div>
     </header>
 
-    <!-- CHAPTER DRAWER (ALL 12 CHAPTERS) -->
-    <div class="chapter-drawer" id="chapterDrawer">
+    <!-- ANIMATED FLOATING GLASS CHAPTERS SIDEBAR -->
+    <aside class="chapter-drawer" id="chapterDrawer" aria-label="Chapters Index">
         <div class="drawer-header">
-            <h3>Chapters Index</h3>
-            <button id="closeChapters">&times;</button>
+            <div>
+                <span class="drawer-kicker">Parda Aur Mijaaz</span>
+                <h3>Chapters Index</h3>
+            </div>
+            <button type="button" class="drawer-close" id="closeChapters" aria-label="Close chapters">✕</button>
         </div>
         <div class="drawer-content">
-<a href="chapter1.html" class="chapter-link"><span>01</span> Ek Khwaab</a>
-<a href="chapter2.html" class="chapter-link"><span>02</span> Dil Ki Tabdeeli</a>
-<a href="chapter3.html" class="chapter-link"><span>03</span> Khud Se Jung</a>
-<a href="chapter4.html" class="chapter-link"><span>04</span> Be-Khabar Lamhe</a>
-<a href="chapter5.html" class="chapter-link"><span>05</span> Khamosh Saturday</a>
-<a href="chapter6.html" class="chapter-link"><span>06</span> Ghar Ki Raah</a>
-<a href="chapter7.html" class="chapter-link"><span>07</span> Raat Ki Sair</a>
-<a href="chapter8.html" class="chapter-link"><span>08</span> Parde Ke Peeche</a>
-<a href="chapter9.html" class="chapter-link"><span>09</span> Ehsaas Ka Safar</a>
-<a href="chapter10.html" class="chapter-link active"><span>10</span> Dil Ke Sawalon Ka Aagaz</a>
-<a href="chapter11.html" class="chapter-link"><span>11</span> Hadees Aur Mohobbat</a>
-<a href="chapter12.html" class="chapter-link"><span>12</span> Khamosh Fasla</a>
+            <a href="chapter1.html" class="chapter-link"><span class="ch-num">01</span><span class="ch-label">Chapter 1</span></a>
+            <a href="chapter2.html" class="chapter-link"><span class="ch-num">02</span><span class="ch-label">Chapter 2</span></a>
+            <a href="chapter3.html" class="chapter-link"><span class="ch-num">03</span><span class="ch-label">Chapter 3</span></a>
+            <a href="chapter4.html" class="chapter-link"><span class="ch-num">04</span><span class="ch-label">Chapter 4</span></a>
+            <a href="chapter5.html" class="chapter-link"><span class="ch-num">05</span><span class="ch-label">Chapter 5</span></a>
+            <a href="chapter6.html" class="chapter-link"><span class="ch-num">06</span><span class="ch-label">Chapter 6</span></a>
+            <a href="chapter7.html" class="chapter-link"><span class="ch-num">07</span><span class="ch-label">Chapter 7</span></a>
+            <a href="chapter8.html" class="chapter-link"><span class="ch-num">08</span><span class="ch-label">Chapter 8</span></a>
+            <a href="chapter9.html" class="chapter-link"><span class="ch-num">09</span><span class="ch-label">Chapter 9</span></a>
+            <a href="chapter10.html" class="chapter-link active"><span class="ch-num">10</span><span class="ch-label">Chapter 10</span></a>
+            <a href="chapter11.html" class="chapter-link"><span class="ch-num">11</span><span class="ch-label">Chapter 11</span></a>
+            <a href="chapter12.html" class="chapter-link"><span class="ch-num">12</span><span class="ch-label">Chapter 12</span></a>
         </div>
-    </div>
-
-    <!-- SETTINGS PANEL -->
-    <div class="settings-panel" id="settingsPanel">
-        <div class="settings-header">
-            <h3>Reading Settings</h3>
-            <button id="closeSettings">&times;</button>
-        </div>
-        
-        <div class="setting-group">
-            <label>Theme Style</label>
-            <div class="theme-grid">
-                <button onclick="applyTheme('dark')">Dark</button>
-                <button onclick="applyTheme('oled')">OLED Black</button>
-                <button onclick="applyTheme('cream')">Cream</button>
-                <button onclick="applyTheme('midnight')">Midnight</button>
-                <button onclick="applyTheme('emerald')">Emerald</button>
-            </div>
-        </div>
-
-        <div class="setting-group">
-            <label>Font Family</label>
-            <button class="font-option" onclick="applyFont('literata')">Literata (Classic)</button>
-            <button class="font-option" onclick="applyFont('inter')">Inter (Modern Sans)</button>
-            <button class="font-option" onclick="applyFont('nastaliq')">Urdu Nastaliq</button>
-        </div>
-
-        <div class="setting-group">
-            <label>Text Size</label>
-            <div class="size-buttons">
-                <button onclick="applySize('small')">Small</button>
-                <button onclick="applySize('medium')">Medium</button>
-                <button onclick="applySize('large')">Large</button>
-            </div>
-        </div>
-    </div>
+    </aside>
 
     <!-- OVERLAY -->
     <div class="settings-overlay" id="settingsOverlay"></div>
@@ -785,7 +757,8 @@
         </aside>
     </div>
 
-    <script src="chapter.js"></script>
+    <script src="chapter.js?v=2"></script>
+    <script src="dastaan-theme.js?v=1"></script>
     <script>
         localStorage.setItem("last_read_chapter", "chapter10.html");
         localStorage.setItem("last_read_title", "Chapter 10 — Dil Ke Sawalon Ka Aagaz");
